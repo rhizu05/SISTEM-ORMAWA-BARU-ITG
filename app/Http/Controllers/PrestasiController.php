@@ -26,11 +26,22 @@ class PrestasiController extends Controller
 
     public function create()
     {
+        abort_unless(
+            Auth::user()->hasAnyRole(['mahasiswa', 'ormawa', 'bem', 'bpm']),
+            403,
+            'Akun verifikator tidak memiliki akses untuk menambahkan laporan prestasi.'
+        );
+
         return view('prestasi.create');
     }
 
     public function store(Request $request)
     {
+        abort_unless(
+            Auth::user()->hasAnyRole(['mahasiswa', 'ormawa', 'bem', 'bpm']),
+            403,
+            'Akun verifikator tidak memiliki akses untuk menambahkan laporan prestasi.'
+        );
         $validated = $request->validate([
             'nama_kegiatan' => 'required|string|max:255',
             'penyelenggara' => 'nullable|string|max:255',
